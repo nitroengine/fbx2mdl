@@ -1,0 +1,6 @@
+build/
+src/fbx2mdl
+acklog.txt
+*.jpg.tmp
+demo/fps_template/*.jpg
+demo/fps_template/zz_*
