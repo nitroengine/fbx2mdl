@@ -17,7 +17,10 @@ You get two kinds of model:
 
 ## Download
 
-**[bin/fbx2mdl.exe](bin/fbx2mdl.exe)**: one file, nothing to install. Put it anywhere and run it from a command prompt.
+- **[fbx2mdl.exe](https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl.exe)**: just the program. One file, nothing to install. Put it anywhere and run it from a command prompt.
+- **[fbx2mdl-1.0.zip](https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl-1.0.zip)**: the program plus the demo, unpack it and open `demo/fps_template/fbx2mdl_demo.c` in SED.
+
+All versions are on the [Releases page](https://github.com/nitroengine/fbx2mdl/releases).
 
 > The Windows build has been tested under Wine on Linux (with GameStudio 8.47.1), but not yet on a real Windows PC. If you try it, please say how it went in [Discussions](https://github.com/nitroengine/fbx2mdl/discussions).
 
