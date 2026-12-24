@@ -38,7 +38,10 @@ static ufbx_scene* load(const char* path)
 	o.space_conversion = UFBX_SPACE_CONVERSION_MODIFY_GEOMETRY;
 	o.clean_skin_weights = true;
 	ufbx_error err;
-	ufbx_scene* s = ufbx_load_file(path, &o, &err);
+	FILE* f = fopen(path, "rb");                         // opened here, not by ufbx: it wants UTF-8 names, Windows gives "Müller" in its own letters
+	if (!f) die("can't open %s", path);
+	ufbx_scene* s = ufbx_load_stdio(f, &o, &err);
+	fclose(f);
 	if (!s) { char buf[512]; ufbx_format_error(buf, sizeof buf, &err); fprintf(stderr, "fbx2mdl: can't read %s\n%s\n", path, buf); exit(1); }
 	return s;
 }
@@ -397,7 +400,7 @@ static int write_mdl7(const char* outname, const int* tri, const int* triuv, int
 	}
 	for (int v = 0; v < nverts; v++) {
 		V3 n = nrm[v]; float l = sqrtf(n.x * n.x + n.y * n.y + n.z * n.z); if (l > 0) { n.x /= l; n.y /= l; n.z /= l; } else n.z = 1;
-		wf(rest[v].x); wf(rest[v].y); wf(rest[v].z); wu16(vb[v]); wf(n.x); wf(n.y); wf(n.z);
+		wf(rest[v].x); wf(rest[v].y); wf(rest[v].z); wu16(vb[v]); wf(-n.x); wf(-n.y); wf(-n.z);   // MDL7 normals follow the stored winding (as in humanoid.mdl)
 	}
 	// frames: one matrix per bone
 	M4* W = xalloc(sizeof(M4) * nb);
@@ -473,6 +476,7 @@ int main(int argc, char** argv)
 		       "                 Pro uses up to 4 weights per point (smooth joints).\n");
 		return 1;
 	}
+	if (!(scale > 0)) die("--scale needs a number above 0, such as 0.5%s", "");
 	if (fps <= 0) fps = 15; if (maxsize < 64) maxsize = 64; if (maxsize > 4096) maxsize = 4096;
 
 	char fbxdir[2048]; snprintf(fbxdir, sizeof fbxdir, "%s", in);

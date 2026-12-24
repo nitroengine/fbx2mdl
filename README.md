@@ -1,6 +1,6 @@
 # fbx2mdl
 
-**FBX characters, props and animations into 3D GameStudio `.mdl` models**, with no MED plugin and no engine plugin. It's one small command-line program, and its models work in every edition of A8, **including the free one**.
+**FBX characters, props and animations into 3D GameStudio `.mdl` models**, with no MED plugin and no engine plugin. Use it from a window inside GameStudio, or from the command prompt. Its models work in every edition of A8, **including the free one**.
 
 Mixamo characters and animations, Blender exports, and models from most other tools come out ready to use:
 
@@ -15,16 +15,34 @@ You get two kinds of model:
 
 ![The bones figure turns its head to look at the camera; the baked one can't](docs/images/look_at_you.jpg)
 
+![The fbx2mdl window: pick the character, add animations, press Convert, and see the model move](docs/images/window.png)
+
 ## Download
 
-- **[fbx2mdl.exe](https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl.exe)**: just the program. One file, nothing to install. Put it anywhere and run it from a command prompt.
-- **[fbx2mdl-1.0.zip](https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl-1.0.zip)**: the program plus the demo, unpack it and open `demo/fps_template/fbx2mdl_demo.c` in SED.
+- **[fbx2mdl-window.zip](https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl-window.zip)**: the window tool above. Unpack it, open `fbx2mdl_window.c` in SED and press **Run**.
+- **[fbx2mdl.exe](https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl.exe)**: just the command-line program. One file, nothing to install. Put it anywhere and run it from a command prompt.
+- **[fbx2mdl-1.1.zip](https://github.com/nitroengine/fbx2mdl/releases/latest/download/fbx2mdl-1.1.zip)**: everything: the window tool, the program and the demo. For the demo, unpack it and open `demo/fps_template/fbx2mdl_demo.c` in SED.
 
 All versions are on the [Releases page](https://github.com/nitroengine/fbx2mdl/releases).
 
 > The Windows build has been tested under Wine on Linux (with GameStudio 8.47.1), but not yet on a real Windows PC. If you try it, please say how it went in [Discussions](https://github.com/nitroengine/fbx2mdl/discussions).
 
-## Quick start
+> **Made Bones models with version 1.0?** Convert them again with 1.1: the old ones are lit from the wrong side. Baked models are fine.
+
+## The window
+
+Open `window/fbx2mdl_window.c` in SED and press **Run**. `fbx2mdl.exe` has to be in the same folder.
+
+1. **Browse** for your character, the FBX with skin. Or drop it on the window.
+2. **Add** your animations. You can pick several at once. To rename one, click it and type a new name.
+3. Choose **Baked (MDL5)** or **Bones (MDL7)** ([which one?](#baked-or-bones)).
+4. Press **Convert**.
+
+The finished model appears, moving. **Previous** and **Next** go through its animations, so you can check they're all there. Drag in the picture to turn the model, and use the wheel to zoom. For walks and runs the floor slides at the right speed, and the speed to use in your script is in the box below.
+
+It's one lite-C file, made to be read and changed: normal Windows controls on the engine's own window, with a 3D view beside them.
+
+## From the command prompt
 
 ```
 fbx2mdl hero.fbx
